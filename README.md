@@ -50,3 +50,7 @@ Open the mod's settings in Unity Mod Manager (Ctrl+F10):
 ## Credits
 
 The spool model is based on "[Cable Drum](https://sketchfab.com/3d-models/cable-drum-366b9959f9d54cfb9ceb8a9d06a53b28)" by YodhaGameStudio, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: rotated, scaled to two sizes, new drum materials, and the cable is tinted at runtime with the selected light color.
+
+## License
+
+The code is licensed under the [MIT License](LICENSE). The spool model keeps its CC BY 4.0 license, see Credits.
