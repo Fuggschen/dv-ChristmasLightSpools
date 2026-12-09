@@ -1,0 +1,17 @@
+{
+	"Id": "ChristmasLightSpools",
+	"Version": "1.0.0",
+	"DisplayName": "Christmas Light Spools",
+	"Author": "Fuggschen",
+	"HomePage": "https://www.nexusmods.com/derailvalley/mods/1913",
+	"Repository": "https://raw.githubusercontent.com/Fuggschen/dv-ChristmasLightSpools/refs/heads/main/repository.json",
+	"AssemblyName": "ChristmasLightSpools.Game.dll",
+	"EntryMethod": "ChristmasLightSpools.Game.Main.Load",
+	"Requirements": [
+		"custom_item_mod"
+	],
+	"LoadAfter": [
+		"custom_item_mod",
+		"Multiplayer"
+	]
+}

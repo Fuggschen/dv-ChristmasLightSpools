@@ -1,0 +1,10 @@
+{
+    "Name": "Thin Christmas Bulb Spool",
+    "Description": "A spool of mini bulb lights on a twisted wire. Click where the strand should start, then click where it should end. Scroll to change the color.",
+    "Amount": 10,
+    "Price": 400,
+    "AssetBundleName": "../Spool/christmaslights",
+    "PrefabPath": "Assets/ChristmasLights/Prefabs/BulbSpool.prefab",
+    "IconStandardPath": "Assets/ChristmasLights/Textures/bulb_spool_icon.png",
+    "IconDroppedPath": "Assets/ChristmasLights/Textures/bulb_spool_icon_dropped.png"
+}

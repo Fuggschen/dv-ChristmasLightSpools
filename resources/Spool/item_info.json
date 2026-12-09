@@ -1,0 +1,10 @@
+{
+    "Name": "Thin Christmas Light Spool",
+    "Description": "A spool of thin rope light. Click where the strand should start, then click where it should end. Scroll to change the color.",
+    "Amount": 10,
+    "Price": 400,
+    "AssetBundleName": "christmaslights",
+    "PrefabPath": "Assets/ChristmasLights/Prefabs/Spool.prefab",
+    "IconStandardPath": "Assets/ChristmasLights/Textures/spool_icon.png",
+    "IconDroppedPath": "Assets/ChristmasLights/Textures/spool_icon_dropped.png"
+}

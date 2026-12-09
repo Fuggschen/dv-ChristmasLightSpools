@@ -1,0 +1,10 @@
+{
+    "Name": "Christmas Light Strand",
+    "Description": "A mounted strand of rope light.",
+    "Amount": 0,
+    "Price": 0,
+    "AssetBundleName": "../Spool/christmaslights",
+    "PrefabPath": "Assets/ChristmasLights/Prefabs/LightStrand.prefab",
+    "IconStandardPath": "Assets/ChristmasLights/Textures/spool_icon.png",
+    "IconDroppedPath": "Assets/ChristmasLights/Textures/spool_icon_dropped.png"
+}

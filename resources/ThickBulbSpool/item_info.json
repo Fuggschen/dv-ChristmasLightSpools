@@ -1,0 +1,10 @@
+{
+    "Name": "Thick Christmas Bulb Spool",
+    "Description": "A spool of large bulb lights on a thick twisted wire. Click where the strand should start, then click where it should end. Scroll to change the color.",
+    "Amount": 10,
+    "Price": 400,
+    "AssetBundleName": "../Spool/christmaslights",
+    "PrefabPath": "Assets/ChristmasLights/Prefabs/ThickBulbSpool.prefab",
+    "IconStandardPath": "Assets/ChristmasLights/Textures/thick_bulb_spool_icon.png",
+    "IconDroppedPath": "Assets/ChristmasLights/Textures/thick_bulb_spool_icon_dropped.png"
+}
