@@ -116,18 +116,29 @@ namespace ChristmasLightSpools.Game
             // A rope under an inactive parent never runs Awake, so it would have no points to lay out.
             if (!endLocal.HasValue || tubeMaterial == null || !gameObject.activeInHierarchy) return;
 
-            // The car's motion swings the strand; strands in the world only feel gravity.
-            Transform? forcesFrom = IsOnTrainCar ? TrainCar.transform : null;
-            rope = StrandRope.Create(transform, Vector3.zero, endLocal.Value, Style, Size, tubeMaterial, wireMaterial, forcesFrom,
+            rope = StrandRope.Create(transform, Vector3.zero, endLocal.Value, Style, Size, tubeMaterial, wireMaterial,
                 StrandColor, Pattern, Slack);
             hitboxBuild = StartCoroutine(BuildHitboxWhenSettled());
         }
+
+        // Share of each frame's acceleration taken in; physics velocities jump between fixed steps.
+        private const float SwaySmoothing = 0.1f;
+        private const float EarthGravity = 9.81f;
+        // Car acceleration beyond this many g is ignored, so a coupling jolt does not fling the strand.
+        private const float MaxSwayG = 0.5f;
+        // Speed at which the airflow pushes as hard as gravity, so the strand leans back 45°. Airflow grows
+        // with the square of the speed.
+        private const float FullLeanSpeed = 100f / 3.6f;
+        private Vector3? lastVelocity;
+        private Vector3 smoothedAcceleration;
 
         // Strands in the world have nothing left to move them once they hang still. Strands on a car only
         // swing while it moves.
         private void Update()
         {
-            if (!settled || rope == null) return;
+            if (rope == null) return;
+            UpdateSway();
+            if (!settled) return;
             bool still = !IsOnTrainCar || TrainCar.isStationary;
             if (still && !rope.Frozen && rope.MeshCurrent)
             {
@@ -137,6 +148,26 @@ namespace ChristmasLightSpools.Game
             {
                 rope.Frozen = false;
             }
+        }
+
+        // The car's acceleration swings the strand and its speed blows it back; strands in the world only
+        // feel gravity.
+        private void UpdateSway()
+        {
+            if (!IsOnTrainCar || TrainCar.rb == null || Time.deltaTime <= 0f) return;
+            Vector3 velocity = TrainCar.rb.velocity;
+            if (lastVelocity.HasValue)
+            {
+                Vector3 acceleration = (velocity - lastVelocity.Value) / Time.deltaTime;
+                smoothedAcceleration = Vector3.Lerp(smoothedAcceleration, acceleration, SwaySmoothing);
+                Vector3 sway = Vector3.ClampMagnitude(-smoothedAcceleration / EarthGravity, MaxSwayG);
+                float speed = velocity.magnitude;
+                Vector3 airflow = speed > 0.01f
+                    ? -velocity / speed * Mathf.Min(1f, speed * speed / (FullLeanSpeed * FullLeanSpeed))
+                    : Vector3.zero;
+                rope!.SetPush(sway + airflow);
+            }
+            lastVelocity = velocity;
         }
 
         private IEnumerator BuildHitboxWhenSettled()

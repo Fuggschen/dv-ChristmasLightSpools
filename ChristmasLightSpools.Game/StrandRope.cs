@@ -22,6 +22,11 @@ namespace ChristmasLightSpools.Game
 
         // Length of one full turn of the twisted wire pair.
         public const float TwistPitch = 0.015f;
+
+        // The solver's gravity for these ropes; 1 g of acceleration maps to it.
+        private static readonly Vector3 Gravity = new Vector3(0f, -0.2f, 0f);
+        // A push stronger than gravity outruns the solver's length correction and stretches the strand.
+        private const float MaxPushG = 1f;
         // Few points: each solver pass only corrects neighbors, so a rope of n points needs on the order
         // of n * n passes to keep its length; with too many points a long rope sags far below its slack.
         // The mesh smooths between them (Catmull-Rom), with a vertex ring about every MeshStep.
@@ -57,7 +62,7 @@ namespace ChristmasLightSpools.Game
         // possible strand, since it starts at zero length and stretches. Without a wire material the bulb
         // style falls back to the tube.
         public static StrandRope Create(Transform parent, Vector3 localStart, Vector3 localEnd, StrandStyle style,
-            StrandSize size, Material tubeMaterial, Material? wireMaterial, Transform? receiveForcesFrom, LightColor color, LightPattern pattern,
+            StrandSize size, Material tubeMaterial, Material? wireMaterial, LightColor color, LightPattern pattern,
             float slack, int pointCount = 0, float lightsLength = 0f)
         {
             slack = Mathf.Clamp(slack, MinSlack, MaxSlack);
@@ -106,11 +111,10 @@ namespace ChristmasLightSpools.Game
             {
                 ropeLength = length,
                 numPoints = pointCount,
-                gravity = new Vector3(0f, -0.2f, 0f),
+                gravity = Gravity,
                 friction = 0.96f,
                 bendingCorrectionFactor = 0.2f,
                 solverIterations = Mathf.Clamp(pointCount * pointCount / 4, MinSolverIterations, MaxSolverIterations),
-                receiveForcesFrom = receiveForcesFrom,
             };
             behaviour.pins = new List<Pin>
             {
@@ -176,6 +180,14 @@ namespace ChristmasLightSpools.Game
             ApplyStickLengths();
             UpdateRigidPins();
             if (tube) Lights.ShowLength(length);
+        }
+
+        // Pushes the strand sideways, in multiples of gravity and world space, capped at MaxPushG. Not the
+        // solver's receiveForcesFrom: that pushes with the carrier's movement per frame, unbounded, which at
+        // train speeds blows the strand back and stretches it.
+        public void SetPush(Vector3 pushG)
+        {
+            behaviour.ropeParams.gravity = Gravity + Vector3.ClampMagnitude(pushG, MaxPushG) * -Gravity.y;
         }
 
         public static bool IsRigid(float slack) => slack <= RigidSlack;

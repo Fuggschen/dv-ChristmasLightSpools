@@ -322,7 +322,7 @@ namespace ChristmasLightSpools.Game
             Vector3 ropeStart = startLocalPoint + startLocalNormal * ClipDepth(template);
             if (Vector3.Distance(ropeStart, localEnd) < PreviewMinSpan) return;
             preview = StrandRope.Create(startTarget!.GetParentingTransform(), ropeStart, localEnd, style, size, prefab.tubeMaterial,
-                prefab.wireMaterial, null, color, LightPattern.Static, slack, StrandRope.PreviewPoints, MaxLength);
+                prefab.wireMaterial, color, LightPattern.Static, slack, StrandRope.PreviewPoints, MaxLength);
         }
 
         private void CancelDrag()
