@@ -14,6 +14,10 @@ namespace ChristmasLightSpools.Game
         public const string NotAllowedHere = "Gadgets cannot be mounted here";
         public const string NoRoomForClip = "No room for the clip here";
         public const string StrandItemMissing = "Light strand item missing";
+        public static string LightWhistle(LightColor color) => $"Click to put {ColorName(color)} lights on the whistle rope (scroll to change the color)";
+        public static string UnlightWhistle(LightPattern pattern) => $"Click to take the lights off the whistle rope ({PatternName(pattern)}, scroll to change the pattern)";
+        public static string RelightWhistle(LightColor color, LightPattern pattern) =>
+            $"Click to change the whistle rope lights to {ColorName(color)} ({PatternName(pattern)}, scroll to change the pattern)";
         public static string ChangePattern(LightPattern pattern) => $"Click to change the pattern ({PatternName(pattern)})";
 
         public static string ColorName(LightColor color)

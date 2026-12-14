@@ -71,6 +71,11 @@ namespace ChristmasLightSpools.Game
         private Vector3 startLocalPoint;
         private Vector3 startLocalNormal;
 
+        // The whistle rope under the aim while no strand is being laid; clicks and scrolling go to it.
+        private WhistleDecoration? aimedWhistle;
+        // How close the aim must pass the whistle rope.
+        private const float WhistleAimRadius = 0.03f;
+
         private bool IsDragging => startTarget != null;
 
         // Subscribed in Awake: a loaded spool gets its save data before Start may have run.
@@ -196,6 +201,12 @@ namespace ChristmasLightSpools.Game
                 : action == ScrollAction.ScrollDown || action == ScrollAction.ScrollLeft ? -1
                 : 0;
             if (step == 0) return;
+            // A lit whistle rope under the aim takes the scroll for its pattern.
+            if (!IsDragging && aimedWhistle != null && aimedWhistle.Lights != null)
+            {
+                aimedWhistle.StepPattern(step);
+                return;
+            }
             // Before the first click scrolling picks the color, after it the slack of the strand being laid.
             if (IsDragging)
             {
@@ -242,6 +253,14 @@ namespace ChristmasLightSpools.Game
             if (!GadgetSystemUtility.AllowGadgetPlacement) return;
 
             bool hasHit = TryGetSurfaceHit(out var hit, out var target);
+
+            aimedWhistle = IsDragging ? null : FindAimedWhistle(hasHit ? hit.distance : Reach);
+            if (aimedWhistle != null)
+            {
+                ShowText(WhistleText(aimedWhistle));
+                if (use) aimedWhistle.Toggle(style, color);
+                return;
+            }
 
             if (!IsDragging)
             {
@@ -403,7 +422,8 @@ namespace ChristmasLightSpools.Game
             return bounds.center.z + bounds.extents.z;
         }
 
-        private static GadgetItem? StrandTemplate
+        // The strand item, which also carries the bundled tube and wire materials.
+        internal static GadgetItem? StrandTemplate
         {
             get
             {
@@ -453,6 +473,32 @@ namespace ChristmasLightSpools.Game
             }
             target = Customization.Resolve(hit.collider.gameObject);
             return target != null;
+        }
+
+        // The nearest whistle rope the aim passes within WhistleAimRadius, closer than maxDistance.
+        private WhistleDecoration? FindAimedWhistle(float maxDistance)
+        {
+            GetAimRay(out var origin, out var direction);
+            WhistleDecoration? best = null;
+            float bestAlong = maxDistance;
+            foreach (var whistle in WhistleDecoration.All)
+            {
+                if (whistle.TryGetAimDistance(origin, direction, out float along, out float miss)
+                    && miss <= WhistleAimRadius && along <= bestAlong)
+                {
+                    best = whistle;
+                    bestAlong = along;
+                }
+            }
+            return best;
+        }
+
+        private string WhistleText(WhistleDecoration whistle)
+        {
+            if (!(whistle.Lights is WhistleLights lit)) return Texts.LightWhistle(color);
+            return lit.Style == style && lit.Color == color
+                ? Texts.UnlightWhistle(lit.Pattern)
+                : Texts.RelightWhistle(color, lit.Pattern);
         }
 
         private Vector3 AimPoint()

@@ -21,9 +21,12 @@ namespace ChristmasLightSpools.Game
             return index.HasValue && index.Value >= 0 && index.Value < Count ? (LightPattern)index.Value : LightPattern.Static;
         }
 
-        public static LightPattern Next(LightPattern pattern)
+        public static LightPattern Next(LightPattern pattern) => Step(pattern, 1);
+
+        // Moves step patterns forward, or back for a negative step, wrapping around.
+        public static LightPattern Step(LightPattern pattern, int step)
         {
-            return (LightPattern)(((int)pattern + 1) % Count);
+            return (LightPattern)(((int)pattern + step % Count + Count) % Count);
         }
     }
 }

@@ -6,7 +6,7 @@ namespace ChristmasLightSpools.Game
 {
     // The game's own Verlet rope (used by air, MU and fuel hoses), pinned at both ends and drawn as a tube.
     // Positions are in the local space of the transform the rope is created under.
-    public class StrandRope : MonoBehaviour
+    public class StrandRope : MonoBehaviour, IBulbPath
     {
         // Extra length over the straight distance, as a share of it, so the strand hangs a little.
         public const float DefaultSlack = 0.04f;
@@ -21,7 +21,7 @@ namespace ChristmasLightSpools.Game
         private static readonly Color TubeCapColor = new Color(0.85f, 0.85f, 0.85f);
 
         // Length of one full turn of the twisted wire pair.
-        private const float TwistPitch = 0.015f;
+        public const float TwistPitch = 0.015f;
         // Few points: each solver pass only corrects neighbors, so a rope of n points needs on the order
         // of n * n passes to keep its length; with too many points a long rope sags far below its slack.
         // The mesh smooths between them (Catmull-Rom), with a vertex ring about every MeshStep.
@@ -240,14 +240,16 @@ namespace ChristmasLightSpools.Game
         private void ApplyTwistScale(float length)
         {
             if (wireMaterial == null) return;
-            wireMaterial.mainTextureScale = new Vector2(1f, Mathf.Max(1f, length / twistPitch));
+            wireMaterial.mainTextureScale = TwistScale(length, twistPitch);
         }
+
+        public static Vector2 TwistScale(float length, float pitch) => new Vector2(1f, Mathf.Max(1f, length / pitch));
 
         private static Texture2D? twistTexture;
 
         // Two wires wound around each other, seen as helical stripes: uv.x goes around the tube, uv.y along
         // it. Gray, so the wire material's own color shows.
-        private static Texture2D TwistTexture
+        public static Texture2D TwistTexture
         {
             get
             {

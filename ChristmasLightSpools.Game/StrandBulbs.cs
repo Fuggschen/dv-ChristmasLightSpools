@@ -3,6 +3,19 @@ using UnityEngine;
 
 namespace ChristmasLightSpools.Game
 {
+    // A rope bulbs can sit on.
+    public interface IBulbPath
+    {
+        // The rope as drawn, in the local space of the bulbs' parent. Returns the point count.
+        int CopySmoothedPoints(ref Vector3[] buffer);
+
+        // Length the bulbs are spread over, one per Spacing.
+        float RestLength { get; }
+
+        // True once the rope no longer moves.
+        bool Frozen { get; }
+    }
+
     // Mini bulbs along a rope, all in one mesh that follows the rope's points. Submesh 0 holds the sockets
     // (wire material), submesh 1 the glass (lit by a LightPatternDriver). Each bulb's glass has uv.y at the
     // middle of its own segment, so the driver lights bulb i with pixel i.
@@ -39,7 +52,7 @@ namespace ChristmasLightSpools.Game
         // Bulb size relative to the template.
         private float scale = 1f;
 
-        public StrandRope? Rope { get; set; }
+        public IBulbPath? Rope { get; set; }
 
         // Bulbs for lightLength meters of strand. Placed bulbs beyond the rope's current length stay hidden,
         // which lets the preview grow.
