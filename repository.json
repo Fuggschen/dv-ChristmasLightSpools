@@ -2,6 +2,11 @@
 	"Releases": [
 		{
 			"Id": "ChristmasLightSpools",
+			"Version": "1.0.1",
+			"DownloadUrl": "https://github.com/Fuggschen/dv-ChristmasLightSpools/releases/download/v1.0.1/ChristmasLightSpools_1.0.1.zip"
+		},
+		{
+			"Id": "ChristmasLightSpools",
 			"Version": "1.0.0",
 			"DownloadUrl": "https://github.com/Fuggschen/dv-ChristmasLightSpools/releases/download/v1.0.0/ChristmasLightSpools_1.0.0.zip"
 		}
